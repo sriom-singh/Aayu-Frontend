@@ -5,7 +5,7 @@
 /* 1. Express backend API address (must end with /api, without trailing slash).
       Local dev default: "http://localhost:5000/api"
       Leave it empty and the storefront still works: orders go to WhatsApp only. */
-var API_BASE_URL = "http://localhost:5000/api";
+var API_BASE_URL = "https://aayu-backend-fvve.onrender.com/api";
 var API_URL = API_BASE_URL;
 
 /* 2. Shop details (overridden dynamically when backend settings are loaded) */
