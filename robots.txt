@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /vendor.html
+
+Sitemap: https://aayuvaram.com/sitemap.xml

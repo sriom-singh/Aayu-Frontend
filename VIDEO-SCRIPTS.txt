@@ -1,0 +1,142 @@
+AAYUVARAM LEARN VIDEOS: RECORDING SCRIPTS (English + Hindi)
+==============================================================
+
+HOW TO ADD A REAL PRESENTER
+  1. Record each script below (about 1 minute each), or create it with an AI-avatar
+     service (e.g. HeyGen, Synthesia). If you use an AI avatar, add a small line
+     "AI presenter" in the video so customers are never misled.
+  2. Film landscape (16:9), presenter in the centre, good light facing you,
+     quiet room. A phone on a stand is enough.
+  3. Save the files with EXACTLY these names into a folder called  videos
+     inside your website folder (next to index.html), then git push.
+     The Learn page plays them automatically; any video you haven't recorded yet
+     keeps playing the animated version.
+  4. Recording it yourselves? In the first line say your own name instead of
+     "I'm Aayu" (e.g. "I'm Antra, founder of AAYUVARAM").
+
+--------------------------------------------------------------
+VIDEO: Why AAYUVARAM?
+Files:  videos/why-en.mp4   and   videos/why-hi.mp4
+
+ENGLISH:
+  Namaste! I'm Aayu, your guide at AAYUVARAM. Let me show you why we exist.
+  Shopping for herbal and natural products online can be confusing. Every pack says natural. But who actually checked?
+  AAYUVARAM is a marketplace where every brand is checked by our team before a single product is listed.
+  You buy from the brand that makes the product, and its licence, label and lab reports are right there on the product page.
+  Not sure what suits you? Answer four quick taps, and we suggest what fits you, and explain why.
+  Pay safely by UPI, track every parcel, and get a replacement or full refund if something arrives wrong.
+  Verified wellness, all in one place. That's AAYUVARAM.
+
+हिंदी:
+  नमस्ते! मैं आयु हूँ, AAYUVARAM पर आपकी गाइड। आइए, आपको दिखाती हूँ कि हम क्यों बने।
+  ऑनलाइन हर्बल और नैचुरल प्रोडक्ट ख़रीदना उलझन भरा हो सकता है। हर पैक पर लिखा होता है नैचुरल। लेकिन असल में जाँचा किसने?
+  AAYUVARAM एक ऐसा मार्केटप्लेस है जहाँ किसी भी प्रोडक्ट के लिस्ट होने से पहले हमारी टीम हर ब्रांड को जाँचती है।
+  आप उसी ब्रांड से ख़रीदते हैं जो प्रोडक्ट बनाता है, और उसका लाइसेंस, लेबल और लैब रिपोर्ट प्रोडक्ट पेज पर ही दिखते हैं।
+  समझ नहीं आ रहा क्या सूट करेगा? बस चार टैप में जवाब दीजिए, हम बताएँगे क्या सही है, और क्यों।
+  UPI से सुरक्षित पेमेंट कीजिए, हर पार्सल ट्रैक कीजिए, और कुछ ग़लत आए तो बदलाव या पूरा रिफ़ंड पाइए।
+  वेरिफ़ाइड वेलनेस, एक ही जगह। यही है AAYUVARAM।
+
+--------------------------------------------------------------
+VIDEO: What “Verified by AAYUVARAM” means
+Files:  videos/verified-en.mp4   and   videos/verified-hi.mp4
+
+ENGLISH:
+  Anyone can print the word natural on a label. So before any brand joins AAYUVARAM, we check five things.
+  One. The company is real. We check its certificate of incorporation, issued under the Ministry of Corporate Affairs.
+  Two. It is registered for GST, so it is a proper, tax-paying business.
+  Three. It holds the right manufacturing licence for what it makes, for example an AYUSH licence for Ayurvedic products.
+  Four. We photograph the actual pack label, so you can read the ingredients, licence number and batch details before you buy.
+  Five. Where a brand has test reports, like clinical or dermatological tests, we check them and show the certificate.
+  Verified means checked, not magic. Every skin and body is different, so we always tell you who a product suits, and why.
+
+हिंदी:
+  कोई भी लेबल पर नैचुरल लिख सकता है। इसलिए किसी भी ब्रांड के AAYUVARAM से जुड़ने से पहले, हम पाँच चीज़ें जाँचते हैं।
+  पहली, कंपनी असली है। हम कॉर्पोरेट कार्य मंत्रालय के तहत जारी उसका इनकॉर्पोरेशन सर्टिफ़िकेट जाँचते हैं।
+  दूसरी, वह GST में रजिस्टर्ड है, यानी एक सही, टैक्स भरने वाला बिज़नेस है।
+  तीसरी, उसके पास अपने प्रोडक्ट के लिए सही मैन्युफैक्चरिंग लाइसेंस है, जैसे आयुर्वेदिक प्रोडक्ट के लिए आयुष लाइसेंस।
+  चौथी, हम असली पैक लेबल की फ़ोटो लेते हैं, ताकि आप ख़रीदने से पहले सामग्री, लाइसेंस नंबर और बैच की जानकारी पढ़ सकें।
+  पाँचवीं, जहाँ ब्रांड के पास क्लिनिकल या डर्मेटोलॉजिकल टेस्ट रिपोर्ट हैं, हम उन्हें जाँचते हैं और सर्टिफ़िकेट दिखाते हैं।
+  वेरिफ़ाइड का मतलब है जाँचा हुआ, कोई जादू नहीं। हर त्वचा और शरीर अलग होता है, इसलिए हम हमेशा बताते हैं कि प्रोडक्ट किसे सूट करता है, और क्यों।
+
+--------------------------------------------------------------
+VIDEO: Read any label in 60 seconds
+Files:  videos/label-en.mp4   and   videos/label-hi.mp4
+
+ENGLISH:
+  Turn any pack around. In India, packaged products must tell you some key things by law. Here's what to look for.
+  First, the name and address of the maker. If you can't tell who made it, think twice.
+  Second, the net quantity, and the M R P, inclusive of all taxes. Nobody can charge you more than the M R P.
+  Third, the date of manufacture and the best before, or expiry date. Fresher is better.
+  Cosmetics and Ayurvedic products also carry a manufacturing licence number. It's a good sign the product is made in a licensed unit.
+  Ingredients are usually listed from the largest amount to the smallest. Scan the list for anything you're allergic to.
+  On AAYUVARAM, the real label is on every product page. Zoom in and read it before you buy.
+
+हिंदी:
+  कोई भी पैक पलटिए। भारत में क़ानून के मुताबिक़ पैक किए गए प्रोडक्ट पर कुछ ज़रूरी बातें लिखी होनी चाहिए। आइए देखें क्या देखना है।
+  पहली, निर्माता का नाम और पता। अगर पता न चले कि किसने बनाया, तो दोबारा सोचिए।
+  दूसरी, नेट मात्रा और MRP, सभी टैक्स सहित। MRP से ज़्यादा कोई नहीं ले सकता।
+  तीसरी, बनने की तारीख़ और बेस्ट बिफ़ोर या एक्सपायरी की तारीख़। जितना ताज़ा, उतना बेहतर।
+  कॉस्मेटिक और आयुर्वेदिक प्रोडक्ट पर मैन्युफैक्चरिंग लाइसेंस नंबर भी होता है। यह अच्छा संकेत है कि प्रोडक्ट लाइसेंस वाली यूनिट में बना है।
+  सामग्री आमतौर पर सबसे ज़्यादा मात्रा से सबसे कम के क्रम में लिखी होती है। देख लीजिए कि कहीं कोई ऐसी चीज़ तो नहीं जिससे आपको एलर्जी है।
+  AAYUVARAM पर हर प्रोडक्ट पेज पर असली लेबल है। ख़रीदने से पहले ज़ूम करके पढ़िए।
+
+--------------------------------------------------------------
+VIDEO: “Clinically tested”: what it really means
+Files:  videos/tested-en.mp4   and   videos/tested-hi.mp4
+
+ENGLISH:
+  You'll see clinically and dermatologically tested, non-irritant, on many products. Here's what that actually means.
+  The product was tried on healthy human volunteers, under a plan approved by an ethics committee, and supervised by a dermatologist.
+  For example, Chengavi's products were tested by Mascot Spincontrol, following IS 4011, India's standard method for checking the safety of cosmetics.
+  Non-irritant means it didn't irritate the skin of the people in that test.
+  What it doesn't mean: it isn't a promise it will suit everyone, and it isn't a medical treatment.
+  That's why we show the real certificate. Tap clinically tested on a product page to read it yourself.
+
+हिंदी:
+  कई प्रोडक्ट पर आप देखेंगे: क्लिनिकली और डर्मेटोलॉजिकली टेस्टेड, नॉन-इरिटेंट। आइए समझें इसका असली मतलब।
+  प्रोडक्ट को स्वस्थ वॉलंटियर्स पर आज़माया गया, एथिक्स कमेटी से मंज़ूर योजना के तहत, और एक डर्मेटोलॉजिस्ट की निगरानी में।
+  जैसे, Chengavi के प्रोडक्ट Mascot Spincontrol ने IS 4011 के तहत टेस्ट किए, जो कॉस्मेटिक की सुरक्षा जाँचने का भारत का मानक तरीक़ा है।
+  नॉन-इरिटेंट का मतलब है कि उस टेस्ट में शामिल लोगों की त्वचा पर इससे जलन नहीं हुई।
+  इसका मतलब यह नहीं कि यह हर किसी को सूट करेगा, और न ही यह कोई दवा है।
+  इसीलिए हम असली सर्टिफ़िकेट दिखाते हैं। प्रोडक्ट पेज पर क्लिनिकली टेस्टेड पर टैप करके ख़ुद पढ़िए।
+
+--------------------------------------------------------------
+VIDEO: Natural, but right for you?
+Files:  videos/suits-en.mp4   and   videos/suits-hi.mp4
+
+ENGLISH:
+  Natural ingredients are wonderful. But natural doesn't mean the same thing works for everyone.
+  Skin types differ: oily, dry, combination, sensitive. What one person loves, another may not.
+  Trying something new on your face? Do a patch test. A little on your inner arm, then wait a day or two.
+  Essential oils, like tea tree or citrus, can bother sensitive skin. Check the ingredient list.
+  Pregnant, nursing, or living with a medical condition? Please check with your doctor first.
+  Or take our four-tap match. Tell us your concern, age and budget, and we'll suggest what fits, and why.
+
+हिंदी:
+  नैचुरल सामग्री बहुत अच्छी होती है। लेकिन नैचुरल का मतलब यह नहीं कि एक ही चीज़ सबके लिए काम करे।
+  त्वचा के प्रकार अलग होते हैं: ऑयली, ड्राई, कॉम्बिनेशन, सेंसिटिव। जो एक को पसंद आए, ज़रूरी नहीं दूसरे को भी आए।
+  चेहरे पर कुछ नया लगा रहे हैं? पहले पैच टेस्ट कीजिए। थोड़ा सा बाँह के अंदरूनी हिस्से पर लगाइए, फिर एक-दो दिन इंतज़ार कीजिए।
+  टी ट्री या सिट्रस जैसे एसेंशियल ऑयल सेंसिटिव त्वचा को परेशान कर सकते हैं। सामग्री की सूची देखिए।
+  गर्भवती हैं, स्तनपान करा रही हैं, या कोई बीमारी है? तो पहले अपने डॉक्टर से पूछिए।
+  या हमारा चार-टैप मैच आज़माइए। अपनी समस्या, उम्र और बजट बताइए, हम बताएँगे क्या सही है, और क्यों।
+
+--------------------------------------------------------------
+VIDEO: Shop safe: payments, returns & your rights
+Files:  videos/safe-en.mp4   and   videos/safe-hi.mp4
+
+ENGLISH:
+  Let's talk about paying safely. On AAYUVARAM you pay by UPI: GPay, PhonePe, Paytm or any bank app.
+  Golden rule: you only enter your UPI PIN to send money. Never to receive it.
+  Our QR has the exact amount filled in, and your app shows you're paying AAYUVARAM. We never ask for an OTP, PIN or card details.
+  Damaged, wrong or expired? Tell us within seven days. We replace it, or refund you in full within seven working days.
+  Every order gets an order ID and tracking. And there's a named grievance officer who answers within 48 hours.
+  And remember, you can always reach the National Consumer Helpline at 1915. Shop with confidence!
+
+हिंदी:
+  अब बात करते हैं सुरक्षित पेमेंट की। AAYUVARAM पर आप UPI से पेमेंट करते हैं: GPay, PhonePe, Paytm या कोई भी बैंक ऐप।
+  सुनहरा नियम: UPI पिन सिर्फ़ पैसे भेजने के लिए डाला जाता है। पैसे पाने के लिए कभी नहीं।
+  हमारे QR में सही रक़म पहले से भरी होती है, और आपका ऐप दिखाता है कि आप AAYUVARAM को पेमेंट कर रहे हैं। हम कभी OTP, पिन या कार्ड की जानकारी नहीं माँगते।
+  प्रोडक्ट टूटा, ग़लत या एक्सपायर्ड आया? डिलीवरी के सात दिन के अंदर बताइए। हम बदलकर देंगे, या सात कामकाजी दिनों में पूरा रिफ़ंड।
+  हर ऑर्डर को ऑर्डर आईडी और ट्रैकिंग मिलती है। और एक तय शिकायत अधिकारी हैं जो 48 घंटे में जवाब देते हैं।
+  और याद रखिए, आप कभी भी राष्ट्रीय उपभोक्ता हेल्पलाइन 1915 पर संपर्क कर सकते हैं। भरोसे के साथ ख़रीदारी कीजिए!
+

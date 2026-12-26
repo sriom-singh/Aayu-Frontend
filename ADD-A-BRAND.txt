@@ -1,0 +1,83 @@
+HOW TO ADD A NEW BRAND SO THE QUIZ RECOMMENDS ITS PRODUCTS
+===========================================================
+Everything lives in catalog.js. The quiz, product pages and "why it suits you"
+are all built from it, so any brand you add is recommended automatically.
+
+1. BRAND: copy the Chengavi block in BRANDS and change:
+   name, prefix (3 letters, e.g. TBO), legal, commission, city, tagline,
+   about, licence (the licence number shows a "Licensed maker" badge), docs.
+
+2. PRODUCT: copy any block in PRODUCTS and fill in carefully.
+   These fields decide WHO the product is recommended to:
+     need      : Hair, Skin, Snacks, Gut, Immunity, Sleep or Pantry
+     concerns  : quiz concerns it really helps (exact names from the list
+                 at the bottom of catalog.js), e.g. ["Bloating","Acidity"]
+     ages      : "0"=14-19, "1"=20-29, "2"=30-44, "3"=45-65  e.g. "123"
+     tier      : pocket (to Rs 499), value (500-899), premium (900-1499), luxury (1500+)
+
+   These fields CONVINCE the customer (shown on the quiz result + product page):
+     why       : 1-2 sentences, first sentence = the main benefit
+     suits     : who it is best for
+     key       : [["Ingredient","what it does"], ...] top 3 are shown
+     ingredients, howto, caution, shelf (e.g. "24 months")
+     mrp + price : a "Save X%" badge appears when mrp is higher
+     tested    : true only if you hold a clinical/derm test report (testImg)
+     img, gallery, labelImg : real photos; every detail must match the photo
+
+3. If "concerns" is left empty the quiz still tries to match by reading the
+   name, "why" and "suits" text, but tagging concerns gives the best results.
+
+4. Upload the new catalog.js + photos, then in Admin run
+   "Sync products from website".
+
+5. LEGAL INFO SHOWN ON EVERY PRODUCT PAGE (required by Legal Metrology rules)
+   Comes automatically from the brand block: legal name, "Made at" address and
+   GSTIN in "facts". Per product you can also set:
+     origin : country of origin (default "India"; imported products need it)
+     maker  : manufacturer name & address, if different from the brand
+     mrp    : the MRP printed on the pack (if you sell below MRP)
+     shelf  : best-before / shelf life
+
+
+===========================================================
+AFTER THE SITE IS LIVE: THE EASY WAY TO ADD A BRAND
+===========================================================
+You never need to rebuild or re-host the site. Two paths:
+
+PATH 1: ASK CLAUDE (easiest)
+  Send Claude: the brand's name, legal name, GSTIN, licence (if any),
+  commission %, and for each product: name, size, MRP, selling price,
+  ingredients, how to use, and 3-6 clear photos (front, back label, in use).
+  Claude adds them to catalog.js, makes web-size photos, and puts the files in
+  your Aayuvaram_website folder. Then:
+       git add .
+       git commit -m "new brand"
+       git push
+  Cloudflare updates the live site in about a minute.
+
+PATH 2: DO IT YOURSELF
+  1. Photos: save as .webp in website/img/ named PREFIX-PRODUCTNUMBER-1.webp,
+     -2.webp ... (e.g. TBO-1001-1.webp). Also make a small copy ending -t.webp
+     (about 400px wide) for the product cards.
+  2. Edit catalog.js as described in steps 1-2 above (copy an existing brand
+     and product block, change the details).
+  3. git add . / git commit -m "new brand" / git push.
+  4. Admin → "Sync products from website", then Brands tab → Edit the new
+     brand → add WhatsApp, order email, UPI → "Create dashboard code" →
+     "Send invite". The brand can now see its orders in vendor.html.
+
+WHAT UPDATES BY ITSELF when a brand is added to catalog.js:
+  shop, search, product pages, Brands page, "Find my match" quiz, bag & checkout,
+  Hindi version, admin and brand dashboards.
+
+GOOD TO KNOW
+  • Replacing a photo? Give it a NEW file name (e.g. -1b.webp). Phones keep
+    photos for speed, so the same name may keep showing the old one.
+  • Prices, stock, hiding a product, commission: no upload needed. Change them
+    in admin.html → live in about 5 minutes.
+  • Opening a "Coming soon" category on the home page (Copper, Tea, Honey,
+    Millets, Nuts, Fitness) is a small design change: ask Claude when the first
+    brand in that category is ready.
+  • Always keep your own config.js (it holds your order-system link).
+  • Only list a brand after it passes the 5-point verification and you have its
+    licence / GST / lab documents on file.
