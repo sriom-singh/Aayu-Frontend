@@ -5,7 +5,7 @@
 /* 1. Express backend API address (must end with /api, without trailing slash).
       Local dev default: "http://localhost:5000/api"
       Leave it empty and the storefront still works: orders go to WhatsApp only. */
-var API_BASE_URL = "http://localhost:5000/api";
+var API_BASE_URL = "https://aayu-backend-fvve.onrender.com/api";
 var API_URL = API_BASE_URL;
 
 /* 2. Shop details (overridden dynamically when backend settings are loaded) */
@@ -174,11 +174,17 @@ window.AYV_MERGE_CATALOG = function (BRANDS, PRODUCTS, COMING_SOON, cfgRes, prod
       var thumbUrl = (media.thumbnail && media.thumbnail.url) ||
         (media.main && media.main.url) ||
         galleryUrls[0] || "";
+      var meta = media.meta && typeof media.meta === "object" ? media.meta : {};
       var existing = bySku[dbp.sku];
       if (existing) {
         if (Number(dbp.price) > 0) existing.price = Number(dbp.price);
         if (dbp.mrp != null) existing.mrp = Number(dbp.mrp);
         existing.oos = !dbp.in_stock;
+        if (Array.isArray(meta.also) && (!existing.also || !existing.also.length)) existing.also = meta.also;
+        if (meta.bestFor && !existing.bestFor) existing.bestFor = meta.bestFor;
+        if (Array.isArray(meta.benefits) && !existing.benefits) existing.benefits = meta.benefits;
+        if (Array.isArray(meta.flags) && !existing.flags) existing.flags = meta.flags;
+        if (meta.testKind && !existing.testKind) existing.testKind = meta.testKind;
         if (media.thumbnail && media.thumbnail.url) {
           existing.img = media.thumbnail.url;
         } else if (!existing.img && thumbUrl) {
@@ -201,6 +207,11 @@ window.AYV_MERGE_CATALOG = function (BRANDS, PRODUCTS, COMING_SOON, cfgRes, prod
           price: priceNum,
           mrp: dbp.mrp ? Number(dbp.mrp) : 0,
           need: need,
+          also: Array.isArray(meta.also) ? meta.also : (Array.isArray(dbp.also) ? dbp.also : []),
+          bestFor: meta.bestFor || "",
+          benefits: Array.isArray(meta.benefits) ? meta.benefits : undefined,
+          flags: Array.isArray(meta.flags) ? meta.flags : undefined,
+          testKind: meta.testKind || "",
           tier: tier,
           shape: dbp.shape || "bottle",
           tint: dbp.tint || "#8C6A22",
@@ -233,7 +244,7 @@ window.AYV_MERGE_CATALOG = function (BRANDS, PRODUCTS, COMING_SOON, cfgRes, prod
         if (b && b.name) activeBrandNames[b.name.toLowerCase()] = 1;
       });
       for (var i = COMING_SOON.length - 1; i >= 0; i--) {
-        if (activeBrandNames[String(COMING_SOON[i] || "").toLowerCase()]) {
+        if (activeBrandNames[String(COMING_SOON[i] || "").trim().toLowerCase()]) {
           COMING_SOON.splice(i, 1);
         }
       }
@@ -242,15 +253,146 @@ window.AYV_MERGE_CATALOG = function (BRANDS, PRODUCTS, COMING_SOON, cfgRes, prod
   return cfgRes;
 };
 
+window.AYV_COMING_SOON = function (BRANDS, PRODUCTS, COMING_SOON) {
+  if (!Array.isArray(COMING_SOON)) return [];
+  var active = {};
+  if (Array.isArray(PRODUCTS) && BRANDS) {
+    PRODUCTS.forEach(function (p) {
+      var b = BRANDS[p.brand];
+      if (b && b.name) active[String(b.name).trim().toLowerCase()] = 1;
+    });
+  }
+  return COMING_SOON.filter(function (n) {
+    var k = String(n || "").trim().toLowerCase();
+    return k && !active[k];
+  });
+};
+
+window.AYV_SKELETON_HTML = function (count, kind) {
+  var n = count || 8, out = [], i;
+  if (kind === "brand") {
+    for (i = 0; i < n; i++) {
+      out.push('<div class="bcard ayv-skel" aria-hidden="true"><div class="ayv-skel-box" style="height:56px;width:100%;margin-bottom:14px"></div><div class="ayv-skel-box" style="height:12px;width:40%;margin-bottom:8px"></div><div class="ayv-skel-box" style="height:14px;width:88%;margin-bottom:12px"></div><div class="ayv-skel-box" style="height:12px;width:52%"></div></div>');
+    }
+    return out.join("");
+  }
+  for (i = 0; i < n; i++) {
+    out.push('<div class="pcard ayv-skel" aria-hidden="true"><div class="pimg ayv-skel-box"></div><div class="pbody"><div class="ayv-skel-box ayv-skel-l1"></div><div class="ayv-skel-box ayv-skel-l2"></div><div class="ayv-skel-box ayv-skel-l3"></div><div class="ayv-skel-box ayv-skel-btn"></div></div></div>');
+  }
+  return out.join("");
+};
+
+window.AYV_MERGE_CATEGORIES = function (CATS, CAT_ORDER, catRes) {
+  if (!catRes || !catRes.ok || !Array.isArray(catRes.categories) || !CATS) return;
+  var keyBySlug = {};
+  Object.keys(CATS).forEach(function (k) {
+    keyBySlug[k.toLowerCase()] = k;
+  });
+  catRes.categories.forEach(function (dbc) {
+    if (!dbc || dbc.is_active === false) return;
+    var slug = String(dbc.slug || "").trim().toLowerCase();
+    var existingKey = keyBySlug[slug];
+    if (existingKey && CATS[existingKey]) {
+      if (dbc.name) CATS[existingKey].label = dbc.name;
+    } else if (slug) {
+      var newKey = slug.charAt(0).toUpperCase() + slug.slice(1);
+      CATS[newKey] = {
+        label: dbc.name || newKey,
+        emoji: "🌿",
+        profile: dbc.name || newKey,
+        ask: "What are you looking for?",
+        react: "Great pick!",
+        concerns: []
+      };
+      if (Array.isArray(CAT_ORDER) && CAT_ORDER.indexOf(newKey) < 0) {
+        CAT_ORDER.push(newKey);
+      }
+      keyBySlug[slug] = newKey;
+    }
+  });
+};
+
 window.AYV_LOAD_LIVE = function (BRANDS, PRODUCTS, COMING_SOON, onReady) {
   return Promise.all([
     AYV_API("config", {}, 12000).catch(function () { return null; }),
     AYV_REST("GET", "/products?limit=100", null, null, 12000).catch(function () { return null; }),
-    AYV_REST("GET", "/vendors", null, null, 12000).catch(function () { return null; })
+    AYV_REST("GET", "/vendors", null, null, 12000).catch(function () { return null; }),
+    AYV_REST("GET", "/categories", null, null, 12000).catch(function () { return null; })
   ]).then(function (res) {
-    var cfg = res[0], prodRes = res[1], vendRes = res[2];
+    var cfg = res[0], prodRes = res[1], vendRes = res[2], catRes = res[3];
     AYV_MERGE_CATALOG(BRANDS, PRODUCTS, COMING_SOON, cfg, prodRes, vendRes);
-    if (typeof onReady === "function" && cfg) onReady(cfg, prodRes, vendRes);
+    if (typeof onReady === "function") onReady(cfg, prodRes, vendRes, catRes);
     return cfg;
   });
+};
+
+window.AYV_VARIANT_KEY = function (p) {
+  if (!p) return "";
+  return String(p.brand || "").trim().toLowerCase() + "::" + String(p.name || "").trim().toLowerCase();
+};
+
+window.AYV_VARIANTS = function (PRODUCTS, p) {
+  if (!p || !Array.isArray(PRODUCTS)) return p ? [p] : [];
+  var key = window.AYV_VARIANT_KEY(p);
+  var list = PRODUCTS.filter(function (x) { return window.AYV_VARIANT_KEY(x) === key; });
+  return list.length ? list.slice().sort(function (a, b) { return (Number(a.price) || 0) - (Number(b.price) || 0); }) : [p];
+};
+
+window.AYV_GROUP_PRODUCTS = function (PRODUCTS, list) {
+  if (!Array.isArray(list)) return [];
+  var groups = {}, order = [];
+  list.forEach(function (p) {
+    var k = window.AYV_VARIANT_KEY(p);
+    if (!groups[k]) {
+      groups[k] = [];
+      order.push(k);
+    }
+    groups[k].push(p);
+  });
+  return order.map(function (k) {
+    var arr = groups[k].slice().sort(function (a, b) {
+      if (!!a.oos !== !!b.oos) return a.oos ? 1 : -1;
+      return (Number(a.price) || 0) - (Number(b.price) || 0);
+    });
+    return arr[0];
+  });
+};
+
+window.AYV_SIZE_LABEL = function (PRODUCTS, p) {
+  var vars = window.AYV_VARIANTS(PRODUCTS, p);
+  if (vars.length <= 1) return (p && p.size) || "";
+  var sizes = [];
+  vars.forEach(function (v) {
+    var s = String(v.size || "").trim();
+    if (s && sizes.indexOf(s) < 0) sizes.push(s);
+  });
+  return sizes.join(" / ");
+};
+
+window.AYV_VARIANT_PICKER_HTML = function (PRODUCTS, p, escFn, rsFn) {
+  var vars = window.AYV_VARIANTS(PRODUCTS, p);
+  if (vars.length <= 1) return "";
+  if (typeof document !== "undefined" && !document.getElementById("ayv-var-css")) {
+    var st = document.createElement("style");
+    st.id = "ayv-var-css";
+    st.textContent =
+      ".ayv-variants{margin:12px 0 14px}" +
+      ".ayv-var-lbl{display:block;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8C6A22;margin-bottom:8px}" +
+      ".ayv-var-list{display:flex;flex-wrap:wrap;gap:8px}" +
+      ".ayv-var{border:1.5px solid #E5D9BE;background:#fff;color:#1C1915;border-radius:999px;padding:8px 14px;font:500 13px/1.2 inherit;cursor:pointer;transition:all .16s ease}" +
+      ".ayv-var:hover{border-color:#D4AF61;background:#FFFDF7}" +
+      ".ayv-var.on{background:linear-gradient(135deg,#F8E7B5,#E6C36A);border-color:#C29B45;font-weight:600;box-shadow:0 4px 12px rgba(194,155,69,.22)}" +
+      ".ayv-var.oos{opacity:.6}";
+    document.head.appendChild(st);
+  }
+  return '<div class="ayv-variants" role="group" aria-label="Select weight or pack size">' +
+    '<span class="ayv-var-lbl">Select size / weight</span>' +
+    '<div class="ayv-var-list">' +
+    vars.map(function (v) {
+      var active = v.sku === p.sku;
+      return '<button type="button" class="ayv-var' + (active ? ' on' : '') + (v.oos ? ' oos' : '') + '" data-pdp="' + escFn(v.sku) + '">' +
+        escFn(v.size || v.sku) + ' · ' + escFn(rsFn(v.price)) + (v.oos ? ' (Out of stock)' : '') +
+        '</button>';
+    }).join("") +
+    '</div></div>';
 };
